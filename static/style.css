@@ -1,0 +1,163 @@
+/* Custom Styles for Trekking Management Application */
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #18bc9c;
+    --light-bg: #f8f9fa;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    background-color: var(--light-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar Customization */
+.navbar-dark.bg-dark {
+    background-color: var(--primary-color) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Card Enhancements */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card-header {
+    border-top-left-radius: 10px !important;
+    border-top-right-radius: 10px !important;
+    font-weight: 600;
+}
+
+/* Stat Cards (Admin Dashboard) */
+.card p.fs-3 {
+    margin-bottom: 0;
+}
+
+/* Table Enhancements */
+.table {
+    vertical-align: middle;
+}
+
+.table th {
+    background-color: #f1f3f5;
+    font-weight: 600;
+}
+
+/* Badge Customization */
+.badge {
+    padding: 0.5em 0.75em;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+    padding: 0.5rem 1.25rem;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+}
+
+/* User & Auth Forms */
+.card-body form .form-label {
+    font-weight: 500;
+    color: #495057;
+}
+
+/* Footer & Main Wrapper */
+.container {
+    flex: 1;
+}
+
+footer {
+    margin-top: auto;
+    background-color: #ffffff;
+    border-top: 1px solid #e9ecef;
+    padding: 1rem 0;
+    color: #6c757d;
+}
+
+/* Base Progress Bar Styling */
+.alert-progress {
+    position: relative;
+    overflow: hidden;
+    animation: fadeAndHide 0.5s ease-out 5s forwards;
+}
+
+.alert-progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    animation: shrinkBar 5s linear forwards;
+}
+
+/* Category-Specific Colors */
+.alert-success .alert-progress-bar {
+    background-color: #198754; /* Darker Green */
+}
+
+.alert-danger .alert-progress-bar {
+    background-color: #dc3545; /* Darker Red */
+}
+
+.alert-warning .alert-progress-bar {
+    background-color: #ffc107; /* Darker Yellow/Amber */
+}
+
+.alert-info .alert-progress-bar {
+    background-color: #0dcaf0; /* Darker Cyan */
+}
+
+.alert-primary .alert-progress-bar {
+    background-color: #0d6efd; /* Darker Blue */
+}
+
+/* Keyframe Animations */
+@keyframes shrinkBar {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+@keyframes fadeAndHide {
+    0% {
+        opacity: 1;
+        max-height: 200px;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+    50% {
+        opacity: 0;
+        max-height: 200px;
+    }
+    100% {
+        opacity: 0;
+        max-height: 0;
+        margin-top: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        border: none;
+        display: none;
+    }
+}
