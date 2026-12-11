@@ -1,0 +1,97 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2 class="mb-4">Trek Staff Dashboard</h2>
+
+<!-- Assigned Treks Management Table -->
+<div class="card mb-4 shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Assigned Treks</h5>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Trek Name</th>
+                    <th>Location</th>
+                    <th>Difficulty</th>
+                    <th>Available Slots</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for trek in treks %}
+                <tr>
+                    <td><strong>{{ trek.name }}</strong></td>
+                    <td>{{ trek.location }}</td>
+                    <td><span class="badge bg-info text-dark">{{ trek.difficulty }}</span></td>
+                    <td>{{ trek.available_slots }}</td>
+                    <td>
+                        <span class="badge {% if trek.status == 'Open' %}bg-success{% elif trek.status == 'Closed' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
+                            {{ trek.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <form action="{{ url_for('update_trek_status', trek_id=trek.id) }}" method="POST" class="d-flex gap-2">
+                            <input type="number" name="slots" value="{{ trek.available_slots }}" class="form-control form-control-sm" style="width: 80px;" required>
+                            <select name="status" class="form-select form-select-sm" style="width: 120px;">
+                                <option value="Open" {% if trek.status == 'Open' %}selected{% endif %}>Open</option>
+                                <option value="Closed" {% if trek.status == 'Closed' %}selected{% endif %}>Closed</option>
+                                <option value="Completed" {% if trek.status == 'Completed' %}selected{% endif %}>Completed</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary">Save Changes</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No assigned treks found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Bookings Overview Table for Staff -->
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Users Booked on My Treks</h5>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Trek Name</th>
+                    <th>Trekker Name</th>
+                    <th>Trekker Email</th>
+                    <th>Booking Date</th>
+                    <th>Booking Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>#{{ booking.id }}</td>
+                    <td><strong>{{ booking.trek.name if booking.trek else 'N/A' }}</strong></td>
+                    <td>{{ booking.user.username if booking.user else 'N/A' }}</td>
+                    <td>{{ booking.user.email if booking.user else 'N/A' }}</td>
+                    <td>{{ booking.booking_date.strftime('%Y-%m-%d') if booking.booking_date else 'N/A' }}</td>
+                    <td>
+                        <span class="badge bg-success">{{ booking.status }}</span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-3">
+                        No bookings recorded for your assigned treks yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

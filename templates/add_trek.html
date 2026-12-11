@@ -1,0 +1,62 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Add New Trek</h4>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('add_trek') }}" method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Trek Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="location" name="location" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="difficulty" class="form-label">Difficulty</label>
+                            <select class="form-select" id="difficulty" name="difficulty" required>
+                                <option value="Easy">Easy</option>
+                                <option value="Moderate" selected>Moderate</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="duration" class="form-label">Duration (in Days)</label>
+                            <input type="number" class="form-control" id="duration" name="duration" min="1" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="available_slots" class="form-label">Available Slots</label>
+                            <input type="number" class="form-control" id="available_slots" name="available_slots" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="assigned_staff_id" class="form-label">Assign Trek Staff (Optional)</label>
+                        <select class="form-select" id="assigned_staff_id" name="assigned_staff_id">
+                            <option value="">-- Select Approved Staff --</option>
+                            {% for staff in staff_list %}
+                                <option value="{{ staff.id }}">{{ staff.username }} ({{ staff.email }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-success">Create Trek</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

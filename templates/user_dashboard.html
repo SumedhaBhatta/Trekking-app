@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Trekker Dashboard</h2>
+    <!-- View History Button -->
+    <a href="{{ url_for('view_user_history') }}" class="btn btn-outline-primary">
+        View History
+    </a>
+</div>
+
+<h4 class="mt-4">Available Treks</h4>
+<div class="row">
+    {% for trek in treks %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">{{ trek.name }}</h5>
+                <p class="card-text">
+                    <strong>Location:</strong> {{ trek.location }}<br>
+                    <strong>Duration:</strong> {{ trek.duration }} Days<br>
+                    <strong>Difficulty:</strong> <span class="badge bg-secondary">{{ trek.difficulty }}</span><br>
+                    <strong>Available Slots:</strong> {{ trek.available_slots }}
+                </p>
+            </div>
+            <div class="card-footer bg-white border-top-0 text-center">
+                <form action="{{ url_for('book_trek', trek_id=trek.id) }}" method="POST">
+                    <button type="submit" class="btn btn-success w-100" {% if trek.available_slots <= 0 %}disabled{% endif %}>
+                        {% if trek.available_slots > 0 %}Book Now{% else %}Fully Booked{% endif %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">No open treks available for booking right now.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
